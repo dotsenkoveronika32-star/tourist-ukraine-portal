@@ -1,0 +1,184 @@
+// =========================================================
+//  Портал «Найвідоміші туристичні місця України»
+//  Стилі React-застосунку (препроцесор Sass, компілюється Vite)
+// =========================================================
+
+// ---------- Змінні ----------
+$blue:        #0b4f8a;
+$blue-light:  #1d7fd1;
+$yellow:      #ffd23f;
+$dark:        #14212e;
+$text:        #2b3440;
+$muted:       #6b7785;
+$bg:          #f5f8fb;
+$radius:      14px;
+$shadow:      0 6px 24px rgba(11, 79, 138, .10);
+$font:        "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+$bp-md: 768px;
+$bp-lg: 992px;
+
+// ---------- Міксини ----------
+@mixin mobile { @media (max-width: #{$bp-md - 1}) { @content; } }
+@mixin tablet { @media (min-width: $bp-md) and (max-width: #{$bp-lg - 1}) { @content; } }
+@mixin card-hover {
+  transition: transform .25s ease, box-shadow .25s ease;
+  &:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(11, 79, 138, .18); }
+}
+
+// ---------- Базові стилі ----------
+:root { --header-h: 72px; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: $font; color: $text; background: $bg;
+  display: flex; flex-direction: column; min-height: 100vh;   // Flexbox: «липкий» футер
+}
+main { flex: 1 0 auto; }
+a { color: $blue-light; }
+.section { padding: 64px 0; @include mobile { padding: 40px 0; } }
+.section-title {
+  font-weight: 800; color: $dark; margin-bottom: .5rem;
+  &::after { content: ""; display: block; width: 64px; height: 4px; margin-top: 10px;
+             background: linear-gradient(90deg, $blue 50%, $yellow 50%); border-radius: 2px; }
+}
+.section-lead { color: $muted; max-width: 720px; margin-bottom: 2rem; }
+
+// ---------- Шапка ----------
+.site-header {
+  position: sticky; top: 0; z-index: 1030;
+  background: rgba(255, 255, 255, .96); backdrop-filter: blur(6px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
+  transition: padding .2s;
+  &.scrolled { box-shadow: 0 4px 18px rgba(0, 0, 0, .12); }
+
+  .navbar { min-height: var(--header-h); }
+  .brand {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+    img { width: 46px; height: 46px; }
+    .brand-title { font-weight: 800; color: $blue; line-height: 1.1; font-size: 1.05rem; }
+    .brand-sub { font-size: .78rem; color: $muted; }
+  }
+  .nav-link {
+    font-weight: 600; color: $dark; padding: .5rem 1rem !important; border-radius: 8px;
+    &:hover { color: $blue; background: rgba($blue-light, .08); }
+    &.active { color: #fff !important; background: $blue; }
+  }
+  @include mobile {
+    .brand .brand-sub { display: none; }
+    .navbar-collapse { padding: 10px 0 16px; }
+    .nav-link { margin: 2px 0; }
+  }
+}
+
+// ---------- Слайдер ----------
+.hero {
+  .carousel-item { height: 520px; @include mobile { height: 340px; } }
+  .carousel-item img { width: 100%; height: 100%; object-fit: cover; }
+  .carousel-caption {
+    left: 0; right: 0; bottom: 0; padding: 80px 10% 48px; text-align: left;
+    background: linear-gradient(0deg, rgba(10, 25, 40, .85), rgba(10, 25, 40, 0));
+    h2 { font-weight: 800; font-size: clamp(1.4rem, 3.4vw, 2.6rem); }
+    p { max-width: 640px; @include mobile { display: none; } }
+  }
+  .badge-cat { background: $yellow; color: $dark; font-weight: 700; }
+}
+
+// ---------- Картки новин (CSS Grid) ----------
+.news-grid {
+  display: grid; gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.news-card {
+  background: #fff; border-radius: $radius; overflow: hidden; box-shadow: $shadow;
+  display: flex; flex-direction: column; @include card-hover;
+  .thumb { aspect-ratio: 16 / 9; overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; } }
+  &:hover .thumb img { transform: scale(1.06); }
+  .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .meta { font-size: .8rem; color: $muted; display: flex; justify-content: space-between; margin-bottom: 6px; }
+  h3 { font-size: 1.05rem; font-weight: 700; color: $dark; }
+  p { font-size: .92rem; color: $muted; flex: 1; }
+  .num { position: absolute; top: 12px; left: 12px; width: 34px; height: 34px; border-radius: 50%;
+         background: $yellow; color: $dark; font-weight: 800; display: grid; place-items: center; }
+  position: relative;
+}
+// Перша новина на головній — ширша (Grid span)
+.news-grid.home .news-card:first-child { @media (min-width: $bp-lg) { grid-column: span 2; } }
+
+// ---------- Блок переваг ----------
+.features {
+  display: flex; flex-wrap: wrap; gap: 20px;
+  .feature { flex: 1 1 220px; background: #fff; border-radius: $radius; padding: 24px; box-shadow: $shadow;
+    .ico { font-size: 2rem; } h4 { font-size: 1.05rem; font-weight: 700; margin-top: 8px; } p { color: $muted; margin: 0; font-size: .92rem; } }
+}
+.stats {
+  background: linear-gradient(120deg, $blue, $blue-light); color: #fff;
+  .stat { text-align: center; .n { font-size: 2.6rem; font-weight: 800; color: $yellow; } }
+}
+
+// ---------- Галерея ----------
+.filters {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px;
+  .btn-filter { border: 2px solid $blue; color: $blue; background: #fff; border-radius: 30px; padding: 6px 18px; font-weight: 600;
+    &.active, &:hover { background: $blue; color: #fff; } }
+}
+.gallery-grid {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(4, 1fr);
+  @include tablet { grid-template-columns: repeat(3, 1fr); }
+  @include mobile { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 420px) { grid-template-columns: 1fr; }
+}
+.gallery-item {
+  position: relative; border-radius: $radius; overflow: hidden; cursor: zoom-in; aspect-ratio: 4 / 3; box-shadow: $shadow;
+  img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .cap { position: absolute; inset: auto 0 0 0; padding: 30px 14px 10px; color: #fff; font-weight: 600; font-size: .95rem;
+         background: linear-gradient(0deg, rgba(0, 0, 0, .7), transparent);
+         small { display: block; font-weight: 400; opacity: .85; } }
+  &:hover img { transform: scale(1.08); }
+  &:nth-child(5n + 1) { @media (min-width: $bp-lg) { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; } }
+}
+// Лайтбокс (модальне вікно react-bootstrap)
+.lightbox .modal-content { border: 0; border-radius: $radius; overflow: hidden; }
+.lightbox .modal-header { background: $blue; color: #fff; .btn-close { filter: invert(1); } }
+
+// ---------- Новини (сторінка) ----------
+.news-toolbar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;
+  .form-control, .form-select { max-width: 320px; } }
+
+// ---------- Про сайт ----------
+.about-hero { background: linear-gradient(120deg, rgba($blue, .92), rgba($blue-light, .85)), url("/img/hoverla.svg") center / cover; color: #fff; }
+.page-hero { padding: 56px 0 40px; h1 { font-weight: 800; } p { opacity: .9; max-width: 700px; } }
+.page-hero.light { background: #fff; border-bottom: 1px solid #e6ecf2; h1 { color: $dark; } p { color: $muted; } }
+#faq .accordion-item { border-radius: 10px; overflow: hidden; margin-top: 8px; border: 1px solid #dfe7ef; }
+#faq .accordion-button { font-weight: 600; color: $dark;
+  &:not(.collapsed) { background: $blue; color: #fff; &::after { filter: brightness(0) invert(1); } } }
+
+// ---------- Контакти ----------
+.map-wrap { border-radius: $radius; overflow: hidden; box-shadow: $shadow; height: 100%; min-height: 380px;
+  iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; } }
+.contact-card { background: #fff; border-radius: $radius; box-shadow: $shadow; padding: 28px;
+  .ci { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; .i { font-size: 1.4rem; } } }
+
+// ---------- Футер ----------
+.site-footer {
+  background: $dark; color: #b8c4d0; padding: 48px 0 20px; margin-top: auto;
+  h5 { color: #fff; font-weight: 700; font-size: 1rem; margin-bottom: 14px; }
+  a { color: #b8c4d0; text-decoration: none; &:hover { color: $yellow; } }
+  ul { list-style: none; padding: 0; li { margin-bottom: 6px; } }
+  .copy { border-top: 1px solid rgba(255, 255, 255, .1); margin-top: 28px; padding-top: 16px; font-size: .85rem; }
+  .flag { display: inline-block; width: 22px; height: 14px; vertical-align: -2px;
+          background: linear-gradient($blue-light 50%, $yellow 50%); border-radius: 2px; }
+}
+
+// ---------- Кнопка «вгору» ----------
+#toTop { position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 50%; border: 0;
+  background: $yellow; color: $dark; font-size: 1.3rem; font-weight: 800; box-shadow: $shadow; display: none; z-index: 1040;
+  &.show { display: block; } }
+
+// Плавна поява карток
+.news-card, .feature, .gallery-item { animation: fadeUp .5s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+.hero-placeholder { height: 520px; display: grid; place-items: center; background: #e8f0f8; @include mobile { height: 340px; } }
+.news-toolbar .form-control, .news-toolbar .form-select { max-width: 320px; }
+.nav-tabs .nav-link { font-weight: 600; }
